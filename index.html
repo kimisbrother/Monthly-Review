@@ -1573,21 +1573,26 @@ function renderCountryTab(country){
   // 담겨 리포트별로 저장되므로, 다른 리포트를 불러오면 그 리포트엔 빈 상태로 보인다.
   // 접기 상태 자체가 뷰어 노출 여부를 결정한다 — 펼쳐두면 뷰어에도 보이고, 접으면 편집 화면에선
   // 작은 요약줄만 남지만 뷰어에는 아예 렌더링되지 않는다(요약줄조차 안 보임).
-  if(country==='PL'){
-    const awarenessBlock = getOrCreateFixedTableBlock('pl-awareness-table', [
+  // 11월부터: PL 외에도 Meta Awareness를 집행한 국가(예: TR)면 같은 섹션을 띄운다. id는 국가 소문자 접두사.
+  const objCol = CONFIG.fieldMap.objective;
+  const hasMetaAwareness = objCol && rows.some(r => /awareness/i.test(String(r[objCol]||'')) && String(r[mediaCol]).toLowerCase()==='meta');
+  if(country==='PL' || hasMetaAwareness){
+    const p = country.toLowerCase();
+    const awarenessBlock = getOrCreateFixedTableBlock(p+'-awareness-table', country==='PL' ? [
       ['캠페인','광고비','노출','도달','빈도','CPM','상기도 상승률'],
       ['PL_MMD_LM_Awareness 1','','','','','',''],
       ['PL_MMD_AA_Awareness 1','','','','','','']
-    ]);
-    const sectionId = 'pl-awareness-section';
-    const sectionOpen = !STATE.collapsedSections[sectionId]; // 접었다고 저장된 적 없으면 기본 펼침
-    const awarenessInner = `<div class="card card-comment">${sectionHead('pl-awareness-comment','PL Awareness 캠페인 코멘트')}${buildCommentEditor('PL-awareness-comment','PL Awareness 캠페인에 대한 코멘트를 입력하세요')}</div>
-      <div class="card">${sectionHead('pl-awareness-table-title','Awareness 캠페인 성과')}${buildLessonTableBlock(awarenessBlock)}</div>`;
+    ] : [['캠페인','광고비','노출','도달','빈도','CPM'],['','','','','','']]);
+    const sectionId = p+'-awareness-section';
+    // PL은 예전처럼 기본 펼침. 새로 생긴 국가는 예전 리포트에 빈 섹션이 뜨지 않게 기본 접힘(명시적으로 펼친 리포트만 노출)
+    const sectionOpen = country==='PL' ? !STATE.collapsedSections[sectionId] : STATE.collapsedSections[sectionId]===false;
+    const awarenessInner = `<div class="card card-comment">${sectionHead(p+'-awareness-comment',country+' Awareness 캠페인 코멘트')}${buildCommentEditor(country+'-awareness-comment',country+' Awareness 캠페인에 대한 코멘트를 입력하세요')}</div>
+      <div class="card">${sectionHead(p+'-awareness-table-title','Awareness 캠페인 성과')}${buildLessonTableBlock(awarenessBlock)}</div>`;
     if(VIEW_MODE){
       if(sectionOpen) html += awarenessInner; // 뷰어는 토글 없이, 펼쳐진 상태일 때만 그대로 노출
     } else {
       html += `<details class="section-collapse" data-collapse-id="${sectionId}" ${sectionOpen?'open':''}>
-        <summary>PL Awareness 캠페인 (한시적 — 접으면 뷰어에서도 숨겨짐)</summary>
+        <summary>${country} Awareness 캠페인 (접으면 뷰어에서도 숨겨짐)</summary>
         ${awarenessInner}
       </details>`;
     }
