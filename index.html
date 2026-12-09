@@ -201,7 +201,7 @@
   .ctt{background:var(--pacific); color:#fff; border-radius:4px; padding:13px 15px; font-size:12px; width:300px; box-shadow:0 8px 20px rgba(0,0,0,0.28);}
   .ctt-date{font-size:11px; color:rgba(255,255,255,0.6); text-align:center; letter-spacing:0.03em; margin-bottom:9px; font-variant-numeric:tabular-nums;}
   .ctt-summary{display:flex; justify-content:center; gap:20px; padding-bottom:10px;}
-  .ctt-summary-val{font-weight:700; font-size:13.5px; text-align:center; color:#fff;}
+  .ctt-summary-val{font-weight:700; font-size:13.5px; line-height:18px; text-align:center; color:#fff;}
   .ctt-summary-label{font-size:10px; color:rgba(255,255,255,0.55); text-align:center; margin-top:2px;}
   .ctt-divider{height:1px; background:rgba(255,255,255,0.16); margin:0 0 9px;}
   .ctt-type{margin-bottom:8px;}
@@ -1368,7 +1368,7 @@ function buildDayTooltipHtml(idx, days, typeSpend, ctrArr, vtrArr, dayStatusMap)
     <div class="ctt-date">${esc(days[idx])}</div>
     <div class="ctt-summary">
       <div><div class="ctt-summary-val">${fmtWon(totalSpend)}</div><div class="ctt-summary-label">SPEND</div></div>
-      <div><div class="ctt-summary-val" style="color:${METRIC_LINE_COLOR.ctr}">${ctrArr[idx].toFixed(2)}%</div><div class="ctt-summary-label">CTR</div></div>
+      <div><div class="ctt-summary-val" style="color:#8FB4FF">${ctrArr[idx].toFixed(2)}%</div><div class="ctt-summary-label">CTR</div></div>
       <div><div class="ctt-summary-val" style="color:${METRIC_LINE_COLOR.vtr}">${vtrArr[idx].toFixed(2)}%</div><div class="ctt-summary-label">VTR</div></div>
     </div>
     ${typeRows ? `<div class="ctt-divider"></div>${typeRows}` : ''}
